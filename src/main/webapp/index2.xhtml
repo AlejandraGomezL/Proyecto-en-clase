@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:p="http://primefaces.org/ui" xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>Registro de Empleado</title>
+</h:head>
+<h:body>
+	<h2>Ingrese los datos del empleado</h2>
+	<h:form>
+	 <p:messages id="msgs" closable="true" />
+	 		<p:panel header="Datos del Empleado">
+			<p:inputText id="id" value="#{empleadoBean.empleado.id}" label="ID"
+				required="true">
+				<f:validateLongRange minimum="1" />
+				<f:ajax event="blur" render="msgs" />
+			</p:inputText>
+
+			<p:inputText id="nombres" value="#{empleadoBean.empleado.nombres}"
+				label="Nombres" required="true">
+				<f:ajax event="blur" render="msgs" />
+			</p:inputText>
+			<p:inputNumber id="salario" value="#{empleadoBean.empleado.salario}"
+				label="Salario" required="true">
+				<f:validateDoubleRange minimum="1000000" />
+				<f:ajax event="blur" render="msgs" />
+			</p:inputNumber>
+			<p:inputNumber id="dias" value="#{empleadoBean.empleado.dias}"
+				label="Días Trabajados" required="true">
+				<f:validateLongRange minimum="1" maximum="30" />
+				<f:ajax event="blur" render="msgs" />
+			</p:inputNumber>
+			<p:commandButton value="Calcular"
+				action="#{empleadoBean.empleado.getTotalPagar()}" update="total"
+				icon="pi pi-check" />
+			<p:spacer height="20" />
+			<p:outputPanel id="total">
+				<p:panel header="Resultado">
+					<h:outputText
+						value="Total a pagar: #{empleadoBean.empleado.getTotalPagar()}" />
+				</p:panel>
+			</p:outputPanel>
+
+		</p:panel>
+	</h:form>
+</h:body>
+</html>
